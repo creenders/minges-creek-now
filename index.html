@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-22Qli0z1cqs4+/8Th7eiDOMVHdPA3aBpIFkjbBjNtcw='; style-src 'unsafe-inline'; font-src 'self'; connect-src https://ahpzkpglhrrhpwzvinkr.supabase.co; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<!-- Link card: fixed and impersonal. The #fragment is not in an ordinary HTTP request, but a messaging app holds the whole URL; test its preview with a throwaway link. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Minges Creek Village">
+<meta property="og:title" content="Two visits this week">
+<meta property="og:description" content="Your routes, your say. One tap at a time.">
+<meta property="og:url" content="https://creenders.github.io/minges-creek-now/">
+<meta property="og:image" content="https://creenders.github.io/minges-creek-now/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Minges Creek Village: Two visits this week">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<title>Minges Creek Village</title>
+<style>
+
+/* Direction: TRANSMITTAL.
+   The paperwork a project manager already lives in: a document strip that names the job and the spec section,
+   one load-bearing number set large, the deciding fact highlighted the way a reviewer marks a spec page,
+   choices keyed A / B like his own lettered answers, and a tap that lands as a reviewer's stamp with his initials.
+   Body type is the phone's own face so it feels native; the document voice is Droid Sans Mono (Apache-2.0, served locally). */
+@font-face{font-family:"Doc Mono";src:url("DroidSansMono.ttf") format("truetype");font-display:swap}
+:root{
+  --paper:#f6f7f5;      /* the drafting table: cool off-white, a breath of green */
+  --sheet:#ffffff;      /* the document itself */
+  --ink:#1d2126;        /* graphite ink */
+  --graphite:#5b636b;   /* secondary text */
+  --rule:#e2e5e2;       /* hairlines between lines of a form */
+  --stamp:#2b42b0;      /* review-stamp ink: the only accent, used for the act of deciding */
+  --stamp-wash:#eceffd;
+  --mark:#ffe36e;       /* highlighter: the one fact that decides it */
+  --mark-ink:#1d2126;
+  --shadow:0 1px 0 rgba(29,33,38,.04),0 10px 30px -12px rgba(29,33,38,.16);
+  --text:system-ui,-apple-system,"SF Pro Text",Roboto,"Segoe UI",Helvetica,Arial,sans-serif;
+  --display:system-ui,-apple-system,"SF Pro Display",Roboto,"Segoe UI",Helvetica,Arial,sans-serif;
+  --doc:"Doc Mono",ui-monospace,"SF Mono",Menlo,"Roboto Mono",monospace;
+  --s-0:13px; --s-1:14px; --s-2:16px; --s-3:19px; --s-4:26px; --s-5:34px; --s-6:52px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#121417;--sheet:#1a1d21;--ink:#eceff1;--graphite:#9aa3ab;--rule:#2b3036;
+  --stamp:#9aabff;--stamp-wash:#1f2542;--mark:#5c4d0e;--mark-ink:#fff4c7;
+  --shadow:0 1px 0 rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#121417;--sheet:#1a1d21;--ink:#eceff1;--graphite:#9aa3ab;--rule:#2b3036;
+  --stamp:#9aabff;--stamp-wash:#1f2542;--mark:#5c4d0e;--mark-ink:#fff4c7;
+  --shadow:0 1px 0 rgba(0,0,0,.3);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--s-2)/1.45 var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:540px;margin:0 auto;padding-block:calc(env(safe-area-inset-top,0px) + 14px) calc(env(safe-area-inset-bottom,0px) + 48px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.nw{white-space:nowrap}
+.doc{font-family:var(--doc);font-size:var(--s-0);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,transparent 88%);color:var(--mark-ink);padding:0 .12em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px;border-radius:6px}
+
+/* ---------- document strip ---------- */
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px 14px;border-bottom:1px solid var(--rule)}
+.strip .doc b{color:var(--ink);font-weight:400}
+.strip .doc,.strip a{white-space:nowrap}
+.strip a{text-decoration:none;color:var(--stamp);font-family:var(--doc);font-size:var(--s-0);letter-spacing:.06em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;padding:0 2px 0 10px}
+
+/* ---------- roof ---------- */
+.roof-head{padding:26px 2px 20px;display:grid;gap:8px}
+.roof-head h1{margin:0;font:700 var(--s-5)/1.08 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.roof-head p{margin:0;color:var(--graphite);font-size:var(--s-2)}
+.log{background:var(--sheet);border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--rule);overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:16px 16px 16px 18px;text-decoration:none;border-top:1px solid var(--rule);min-height:72px}
+.row:first-child{border-top:0}
+.row:active{background:var(--stamp-wash)}
+.row .doc{grid-column:1}
+.row .t{grid-column:1;font-weight:600;font-size:var(--s-3);line-height:1.25;text-wrap:balance;min-width:0}
+.row .side{grid-column:2;grid-row:1 / span 2;display:flex;align-items:center;gap:10px;color:var(--graphite)}
+.row .fig{font:600 var(--s-1)/1 var(--display);font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+.row .chev{width:9px;height:9px;border-right:2px solid var(--graphite);border-top:2px solid var(--graphite);transform:rotate(45deg);opacity:.6}
+.row.done .t{color:var(--graphite);font-weight:500}
+.chip{font-family:var(--doc);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--stamp);border:1.5px solid var(--stamp);border-radius:6px;padding:4px 6px;transform:rotate(-3deg);white-space:nowrap}
+.roof-foot{margin:22px 4px 0;color:var(--graphite);font-size:var(--s-1);line-height:1.5}
+
+/* ---------- a matter: the slip ---------- */
+.slip{margin-top:18px;background:var(--sheet);border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--rule);position:relative;overflow:hidden}
+.slip-head{padding:18px 20px 0;display:flex;gap:10px;justify-content:space-between}
+.slip h1{margin:10px 20px 0;font:700 var(--s-4)/1.15 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.figure{margin:18px 20px 0;padding:14px 0 16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:end}
+.figure .big{font:750 var(--s-6)/.9 var(--display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.figure .small{color:var(--graphite);font-size:var(--s-1);line-height:1.35;padding-bottom:4px}
+.facts{list-style:none;margin:16px 20px 0;padding:0;display:grid;gap:10px}
+.facts li{font-size:var(--s-2);line-height:1.45;padding-left:18px;position:relative}
+.facts li::before{content:"";position:absolute;left:1px;top:.68em;width:8px;height:1.5px;background:var(--graphite)}
+.ask{margin:20px 20px 0;font:650 var(--s-3)/1.3 var(--display)}
+.choices{margin:12px 12px 0;display:grid;gap:8px}
+.choice{appearance:none;width:100%;border:1.5px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:14px;min-height:60px;padding:12px 14px;
+  display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;text-align:left;font:600 var(--s-3)/1.2 var(--text);cursor:pointer;
+  transition:transform .12s ease,border-color .15s,background .15s}
+.choice .key{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:400 var(--s-2)/1 var(--doc);color:var(--stamp);background:var(--stamp-wash)}
+.choice small{font-weight:500;font-size:var(--s-0);color:var(--graphite);text-align:right;max-width:9em;line-height:1.25}
+.choice:active{transform:scale(.98);border-color:var(--stamp)}
+.choice.picked{border-color:var(--stamp);background:var(--stamp-wash)}
+.choice.picked .key{background:var(--stamp);color:var(--sheet)}
+.choice.pending{border-style:dashed;background:var(--sheet)}
+.choice.pending .key{background:var(--stamp-wash);color:var(--stamp);box-shadow:inset 0 0 0 1.5px var(--stamp)}
+.quiet{display:flex;justify-content:center;gap:2px;margin:6px 0 10px}
+.quiet button{appearance:none;border:0;background:none;color:var(--graphite);font:500 var(--s-1) var(--text);padding:12px 12px;min-height:44px;cursor:pointer}
+.quiet span{align-self:center;color:var(--rule)}
+.then{margin:6px 12px 0;padding-top:12px;border-top:1px dashed var(--rule)}
+.then .ask{margin:0 8px 10px;font-size:var(--s-2)}
+.then .choices{margin:0}
+
+/* the stamp: the one bold moment */
+.figure.stamped{grid-template-columns:auto 1fr;align-items:center;scroll-margin-top:16px}
+.figure.stamped > div:first-child{width:min-content}
+.figure.stamped .big{white-space:nowrap}
+.figure.stamped .small{padding:6px 0 0;min-width:10em}
+.figure .stamp{position:relative;top:auto;right:auto;margin-right:2px;justify-self:end}
+.stamp{position:absolute;top:14px;right:14px;z-index:2;pointer-events:none;color:var(--stamp);border:2.5px solid currentColor;border-radius:10px;padding:6px 10px 7px;
+  font-family:var(--doc);text-transform:uppercase;letter-spacing:.08em;text-align:center;transform:rotate(-7deg);background:color-mix(in srgb,var(--sheet) 70%,transparent);
+  box-shadow:inset 0 0 0 2px var(--sheet),inset 0 0 0 3.5px currentColor;mix-blend-mode:normal}
+.stamp b{display:block;font-weight:400;font-size:14px;letter-spacing:.04em;max-width:11em;line-height:1.15}
+.stamp span{display:block;white-space:nowrap;font-size:12px;margin-top:3px;opacity:.85}
+.stamp.fresh{animation:land .42s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes land{0%{opacity:0;transform:rotate(-12deg) scale(1.6)}60%{opacity:1}100%{opacity:1;transform:rotate(-7deg) scale(1)}}
+
+.motion{margin:4px 12px 14px;border-radius:14px;background:var(--stamp-wash);padding:14px 16px 12px}
+.motion .doc{color:var(--stamp)}
+.motion{scroll-margin-bottom:120px}
+.motion.pending{background:transparent;border:1.5px dashed var(--stamp)}
+.motion ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}
+.motion li{position:relative;padding-left:22px;font-size:var(--s-1);line-height:1.42}
+.motion li::before{content:"";position:absolute;left:2px;top:.32em;width:9px;height:5px;border-left:2px solid var(--stamp);border-bottom:2px solid var(--stamp);transform:rotate(-45deg)}
+.motion p{margin:10px 0 0;font-size:var(--s-0);color:var(--graphite)}
+
+/* ---------- layers: the back of the slip ---------- */
+.layers{margin-top:26px}
+.layers > .doc{padding:0 4px 8px}
+.index{background:var(--sheet);border-radius:18px;border:1px solid var(--rule);box-shadow:var(--shadow);overflow:hidden}
+details{border-top:1px solid var(--rule)}
+details:first-child{border-top:0}
+summary{list-style:none;display:grid;grid-template-columns:1fr auto 14px;align-items:center;gap:12px;padding:0 18px;min-height:58px;cursor:pointer;font-weight:600;font-size:var(--s-2)}
+summary::-webkit-details-marker{display:none}
+summary .n{font-family:var(--doc);font-size:var(--s-0);color:var(--graphite);font-weight:400}
+summary i{width:8px;height:8px;border-right:2px solid var(--graphite);border-bottom:2px solid var(--graphite);transform:rotate(45deg);margin-top:-4px;opacity:.7}
+details[open] summary i{transform:rotate(-135deg);margin-top:4px}
+.lb{padding:2px 18px 20px;animation:open .22s ease both}
+@keyframes open{from{transform:translateY(-4px)}to{transform:none}}
+.lb .facts{margin:0}
+.said{display:grid;gap:16px}
+.said .who{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.said .who b{font-size:var(--s-1);font-weight:650}
+.said .who .doc{font-size:12px;white-space:nowrap}
+.said q{display:block;margin-top:5px;font-size:var(--s-2);line-height:1.45;padding-left:12px;border-left:2px solid var(--rule);quotes:"\201C" "\201D"}
+.said .you q{border-left-color:var(--stamp)}
+.papers{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+.papers::-webkit-scrollbar{display:none}
+.paper{scroll-snap-align:start;text-decoration:none;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;min-width:0}
+.paper img{display:block;width:100%;height:210px;object-fit:cover;object-position:left top;background:#fff}
+.paper .cap{padding:9px 11px 11px;display:grid;gap:2px}
+.paper .cap b{font-size:var(--s-1)}
+.paper .cap span{font-size:var(--s-0);color:var(--graphite);line-height:1.3}
+.swipe{margin-top:8px;font-size:var(--s-0);color:var(--graphite)}
+.hist{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;margin:0}
+.hist dt{font-family:var(--doc);font-size:12px;color:var(--graphite);letter-spacing:.03em;padding-top:3px;white-space:nowrap;text-align:right}
+.hist dd{margin:0;font-size:var(--s-1);line-height:1.45}
+.next{display:grid;gap:14px}
+.next .opt{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.next .k{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:400 var(--s-1)/1 var(--doc);color:var(--stamp);background:var(--stamp-wash)}
+.next b{display:block;font-size:var(--s-1);margin-top:4px}
+.next ul{margin:6px 0 0;padding-left:16px;font-size:var(--s-1);color:var(--graphite);line-height:1.42}
+.foot{margin:24px 4px 0;color:var(--graphite);font-size:var(--s-0);line-height:1.6}
+
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--paper);
+  padding:11px 18px;border-radius:12px;font-size:var(--s-1);font-weight:500;transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* the six-second hold before an answer goes: precedent from Brex (6 s) and Material (4-10 s) */
+#undo{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(12px,env(safe-area-inset-left,0px));transform:translateY(110%);transition:transform .22s ease}
+#undo.on{transform:none}
+#undo .bar{max-width:540px;margin:0 auto;background:var(--ink);color:var(--paper);border-radius:14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:6px 6px 6px 16px;box-shadow:0 10px 30px -10px rgba(0,0,0,.45);position:relative;overflow:hidden}
+#undo .msg{font-size:var(--s-1);line-height:1.3;min-width:0}
+#undo .msg b{display:block;font-size:var(--s-2)}
+#undo button{appearance:none;border:0;border-radius:10px;min-height:48px;min-width:88px;padding:0 16px;background:var(--paper);color:var(--ink);font:650 var(--s-2) var(--text);cursor:pointer}
+#undo button:active{transform:scale(.97)}
+#undo .tick{position:absolute;left:0;bottom:0;height:3px;background:var(--stamp);width:100%;transform-origin:left;animation:drain 6s linear forwards}
+@keyframes drain{to{transform:scaleX(0)}}
+.readonly .choices,.readonly .quiet{opacity:.5;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* hosted additions */
+.slip .note{margin:8px 20px 0;color:var(--graphite);font-size:var(--s-1)}
+.choice[disabled]{cursor:default}
+.choice[disabled]:not(.picked){opacity:.55}
+.invite{margin-top:18vh;display:grid;gap:12px;text-align:left}
+.invite h1{margin:0;font:700 var(--s-5)/1.08 var(--display);letter-spacing:-.02em}
+.invite p{margin:0;color:var(--graphite)}
+#viewer{position:fixed;inset:0;z-index:9;background:rgba(10,12,14,.92);overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top,0px) + 56px) 0 24px}
+#viewer img{display:block;width:100%;height:auto;background:#fff}
+.hist{grid-template-columns:minmax(0,92px) 1fr}
+.hist dt{white-space:normal}
+.hist dd b{display:block;font-weight:650}
+.hist dd.behind{padding-left:12px;border-left:2px solid var(--rule);color:var(--graphite)}
+.hist dt.behind{color:var(--graphite)}
+.hist button{appearance:none;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:10px;font:600 var(--s-0) var(--text);padding:8px 12px;min-height:40px;margin-top:6px;cursor:pointer}
+.own{margin:4px 20px 22px}
+.own .doc{margin-bottom:8px}
+.own textarea{box-sizing:border-box;width:100%;min-height:112px;resize:vertical;border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);font:16px/1.45 var(--text);padding:12px}
+.own .talk{margin:0 0 8px;color:var(--graphite);font-size:var(--s-0)}
+.own .row2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;color:var(--graphite);font-size:var(--s-0)}
+.own .row2 button{appearance:none;border:0;border-radius:12px;background:var(--ink);color:var(--paper);font:650 var(--s-1) var(--text);padding:10px 18px;min-height:44px;cursor:pointer}
+.own .row2 button[disabled]{opacity:.45;cursor:default}
+.own .said{margin-top:12px}
+.fut{margin:10px 20px 4px}
+.fut .intro{color:var(--graphite);font-size:var(--s-0);margin:0 0 8px}
+.fut .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
+.fut .seg button{appearance:none;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:12px;font:650 var(--s-1) var(--text);min-height:46px;cursor:pointer}
+.fut .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.fut .notice{font-size:var(--s-0);color:var(--graphite);margin:0 0 6px}
+.fut h3{font:700 var(--s-0) var(--doc);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite);margin:12px 0 4px}
+.fut a.fr,.fut div.fr{display:block;text-decoration:none;color:inherit;border-left:3px solid var(--rule);padding:6px 0 6px 10px;margin:0 0 6px}
+.fut .fr.close{border-left-color:#2f7d4f}.fut .fr.moved{border-left-color:#b08a1e}.fut .fr.waiting{border-left-color:#a33}
+.fut .fr b{display:block;font-size:var(--s-1)}.fut .fr span{display:block;font-size:var(--s-0);line-height:1.4}.fut .fr i{display:block;font-size:var(--s-0);color:var(--graphite);font-style:normal;margin-top:2px}
+.fut ul{margin:2px 0 6px;padding-left:1.1em;font-size:var(--s-0);line-height:1.4}.fut .read{border-top:1px solid var(--rule);padding-top:8px;margin-top:10px;font-size:var(--s-0);font-style:italic}
+.asof{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:var(--s-0)}
+.asof button{appearance:none;border:0;border-radius:10px;background:var(--paper);color:var(--ink);font:650 var(--s-0) var(--text);padding:8px 12px;min-height:40px;cursor:pointer}
+.row .fl{display:block;font-size:var(--s-0);color:var(--graphite);margin-top:2px}
+.stands{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--rule)}
+.stands .doc{margin-bottom:6px}.stands ol{margin:0;padding-left:1.2em;font-size:var(--s-1);line-height:1.42}.stands li{margin-bottom:5px}
+.opts{margin:10px 20px 4px}.opt2{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+.opt2 b{display:block;font-size:var(--s-1);margin-bottom:4px}.opt2 dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:var(--s-0);line-height:1.4}
+.opt2 dt{color:var(--graphite);font-family:var(--doc);font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding-top:2px}.opt2 dd{margin:0}
+.room{margin:4px 20px 18px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--rule)}
+.room .doc{margin-bottom:6px}.room p{margin:0 0 6px;font-size:var(--s-1);line-height:1.4}.room p span{color:var(--graphite);font-size:var(--s-0)}
+#viewer button{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(10px,env(safe-area-inset-right,0px));min-height:44px;min-width:88px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);font:650 var(--s-2) var(--text)}
+.paper{cursor:pointer}
+.paper .ph{height:210px;display:grid;place-items:center;color:var(--graphite);font-size:var(--s-0);background:var(--paper)}
+body.big{--s-0:15px;--s-1:17px;--s-2:19px;--s-3:22px;--s-4:30px;--s-5:38px}
+body.big .choice{min-height:64px}
+.grp{margin:14px 20px 4px;display:grid;gap:12px}
+.mem{border:1px solid var(--rule);border-radius:14px;padding:12px 12px 4px}
+.mem.done{opacity:.8}
+.mem h2{margin:0;font:750 var(--s-4)/1.1 var(--display)}
+.mem .sub{margin:2px 0 4px;color:var(--graphite);font-size:var(--s-1);line-height:1.4}
+.mem .choices{margin:8px 0 8px}
+.mem .got{margin:8px 0 10px;font-weight:650;font-size:var(--s-2)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.tools button{appearance:none;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:14px;font:650 var(--s-2) var(--text);min-height:56px;padding:8px 10px;cursor:pointer}
+.tools .called{grid-column:1/-1;margin:0;color:var(--graphite);font-size:var(--s-1)}
+.stops{margin:10px 20px 4px;padding:0;list-style:none;counter-reset:st}
+.stops li{counter-increment:st;position:relative;padding:8px 0 8px 40px;border-bottom:1px solid var(--rule);font-size:var(--s-2);line-height:1.4}
+.stops li::before{content:counter(st);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--stamp-wash);color:var(--stamp);font:600 var(--s-1)/1 var(--doc)}
+.stops li b{display:block}
+.more{border:1px solid var(--rule);border-radius:14px;padding:4px 12px}
+.more summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:var(--s-2);cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more .sub{color:var(--graphite);font-size:var(--s-1);line-height:1.4;margin:0 0 10px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:12px}
+.chipb{appearance:none;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:12px;min-height:58px;padding:6px 4px;cursor:pointer;display:grid;gap:2px;text-align:center}
+.chipb b{font-size:var(--s-2)}.chipb small{font-size:var(--s-0);color:var(--graphite)}
+.chipb.picked{background:var(--ink);color:var(--paper)}.chipb.picked small{color:var(--paper);opacity:.8}
+.chipb.pending{outline:2px dashed var(--stamp)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 20px 4px}
+.pics figure{margin:0;cursor:pointer}.pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--paper)}
+.pics figcaption{font-size:var(--s-0);color:var(--graphite);margin-top:4px;line-height:1.35}
+.pics .ph{aspect-ratio:4/3;display:grid;place-items:center;border-radius:10px;background:var(--paper);color:var(--graphite);font-size:var(--s-0)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="toast" role="status"></div>
+<div id="undo" aria-live="polite"><div class="bar"><div class="msg"></div><button type="button">Undo</button><i class="tick"></i></div></div>
+<div id="viewer" hidden><button type="button">Close</button><img alt=""></div>
+<script>
+window.PORTAL_CONFIG = {apiBase: "https://ahpzkpglhrrhpwzvinkr.supabase.co/rest/v1/rpc", publishableKey: "sb_publishable_HTbPKn1austJfZ2NMuNctw_9WoRF8f7", configured: true, site: "Minges Creek Village"};
+(() => {
+  // The answer page, hosted form of the Transmittal direction.
+  // The private link is a 43-character value after #t= . It never leaves the phone:
+  // the page hashes it with SHA-256 and sends only that hash, in a POST body, to five scoped calls.
+  const config = window.PORTAL_CONFIG;
+  const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const LETTERS = "ABCDEFG", NUM = ["None","One","Two","Three","Four","Five","Six","Seven","Eight","Nine"];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let capability = "", tokenHash = "", cards = [], receipts = Object.create(null), notes = Object.create(null), room = [], intro = [], fresh = null, pending = null;
+  const drafts = Object.create(null), noting = Object.create(null);
+  let future = (() => { try { return sessionStorage.getItem("future") || ""; } catch (e) { return ""; } })();
+  const setFuture = k => { future = k || ""; try { k ? sessionStorage.setItem("future", k) : sessionStorage.removeItem("future"); } catch (e) {} };
+  const scen = () => (cards.find(c => c.scenario) || {}).scenario;
+  const shared = () => room.length > 0 || (intro.length > 0 && !V().solo);  // a page shared by a few people (a room); a one-person page sets view.solo
+  const sending = Object.create(null);
+  // Names come from the private data (card.view), never from these public files.
+  const V = () => Object.assign({for: "", initials: "", owner: "us"}, (cards.find(c => c.view) || {}).view || {});
+  const QUIETKEYS = ["call_me", "handled"];
+  // A card with "group" is shown inside its parent card (one tap each, saved as he goes); a "hidden" card carries a page-level tap.
+  const own_row = c => !c.group && !c.hidden;
+  const hideIds = () => cards.filter(c => !own_row(c)).map(c => c.id).concat(V().hide || []);
+
+  const params = () => new URLSearchParams(location.hash.slice(1));
+  // Inside the page, links carry only the matter. The private value lives in memory and this tab's sessionStorage.
+  const linkTo = id => id ? "#m=" + encodeURIComponent(id) : "#";
+  const forget = () => { try { sessionStorage.removeItem("cap"); } catch (e) {} };
+  const toast = document.getElementById("toast"); let tt;
+  const say = m => { toast.textContent = m; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 2600); };
+  function when(at){
+    const d = new Date(at || ""); if (!isFinite(d)) return "";
+    const t = d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+    return new Date().toDateString() === d.toDateString() ? t : d.toLocaleDateString([], {month:"short", day:"numeric"}) + ", " + t;
+  }
+  async function sha256hex(s){
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  async function rpc(name, body, keep){
+    const headers = {"Content-Type": "application/json"};
+    if (config.publishableKey) headers.apikey = config.publishableKey;
+    const r = await fetch(config.apiBase + "/" + name, {method: "POST", headers, credentials: "omit", cache: "no-store",
+      referrerPolicy: "no-referrer", keepalive: !!keep, body: JSON.stringify(Object.assign({p_token_hash: tokenHash}, body))});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((j && j.message) || "failed");
+    return j;
+  }
+  function take(snapshot){
+    const keepBodies = Object.fromEntries(cards.map(c => [c.id, c]));
+    cards = (snapshot.cards || []);
+    receipts = Object.create(null);
+    for (const r of (snapshot.receipts || [])) receipts[r.card_id] = {choice: r.choice, label: r.choice_label, at: r.received_at, title: r.title, topic: r.topic};
+    notes = Object.create(null); room = snapshot.room || []; intro = snapshot.intro || [];
+    for (const n of (snapshot.notes || [])) (notes[n.card_id] = notes[n.card_id] || []).push({body: n.body, at: n.received_at});
+    // keep a body only for a card answered meanwhile; a card that vanished without a receipt was withdrawn
+    for (const id in keepBodies) if (!cards.find(c => c.id === id) && receipts[id]) cards.push(keepBodies[id]);
+  }
+  const card = id => cards.find(c => c.id === id);
+  const child = c => cards.find(x => x.after === c.id);
+  const state = id => (pending && pending.cardId === id) ? {choice: pending.key, label: pending.label, pending: true}
+    : sending[id] ? {choice: sending[id].key, label: sending[id].label, pending: true, sending: true} : receipts[id];
+  const isDone = c => { if (c.members) return c.members.every(m => { const s = state(m); return s && !s.pending; }); const a = state(c.id); if (!a || a.pending) return false; const k = child(c); if (!k || a.choice === "call_me" || a.choice === "handled") return true; const b = state(k.id); return !!b && !b.pending; };
+  function marked(text, mark){
+    const p = h("span"); const i = mark ? text.indexOf(mark) : -1;
+    if (i < 0) { p.textContent = text; return p; }
+    p.append(text.slice(0, i), h("mark", null, mark), text.slice(i + mark.length)); return p;
+  }
+  function strip(left, right){ const s = h("div","strip"); s.append(left, right || h("span")); return s; }
+
+  // ---------- the roof ----------
+  function roof(app){
+    const top = cards.filter(own_row).filter(c => !c.after || (receipts[c.after] && !card(c.after) && !QUIETKEYS.includes(receipts[c.after].choice)));
+    const done = Object.keys(receipts).filter(id => !card(id) && !hideIds().includes(id) && !(V().hide_prefix || []).some(p => id.startsWith(p))).map(id => ({id, topic: receipts[id].topic, title: receipts[id].title, receiptOnly: true}));
+    const rows = [...top, ...done];
+    const left = rows.filter(c => !c.receiptOnly && !isDone(c)).length;
+    const d = h("span","doc"); d.append(config.site); if (V().for) d.append(" · ", h("b", null, "for " + V().for));
+    app.appendChild(strip(d));
+    const head = h("header","roof-head");
+    head.appendChild(h("h1", null, left ? (V().headline || NUM[left] + " " + (V().waiting || "waiting on you")) : (V().done || "Nothing waiting on you")));
+    head.appendChild(h("p", null, left ? (V().lead || "Open one. The answer is one tap; everything behind it is there if you want it.") : (V().owner === "us" ? "We have" : V().owner + " has") + " every answer. Thanks."));
+    app.appendChild(head);
+    const st = intro.length ? intro : (cards.find(c => c.stands) || {}).stands;
+    if (st && st.length){ const box = h("section","stands"); box.appendChild(h("div","doc","Where this stands")); const ol = h("ol"); st.forEach(x => ol.appendChild(h("li", null, x))); box.appendChild(ol); app.appendChild(box); }
+    tools(app);
+    const S = scen(), day = S && future && S.days.find(d => d.key === future);
+    const fmap = {}; if (day) S.matters.forEach(m => { if (m.id) fmap[m.id] = m[day.key]; });
+    if (day){
+      const b = h("div","asof"); b.append(h("span", null, "Seen as of " + day.label + ", from the record"));
+      const back = h("button", null, "Back to today"); back.type = "button"; back.addEventListener("click", () => { setFuture(""); render(); }); b.appendChild(back); app.appendChild(b);
+    }
+    const log = h("nav","log"); log.setAttribute("aria-label","Waiting on you");
+    const ORDER = {close: 0, moved: 1, waiting: 2};
+    rows.sort((a, b) => ((a.receiptOnly || isDone(a)) - (b.receiptOnly || isDone(b)))
+      || (day ? ((fmap[a.id] ? ORDER[fmap[a.id].state] : -1) - (fmap[b.id] ? ORDER[fmap[b.id].state] : -1)) : 0));
+    for (const c of rows){
+      const fin = c.receiptOnly || isDone(c), a = receipts[c.id], k = !c.receiptOnly && child(c), a2 = k && receipts[k.id];
+      const r = h("a","row" + (fin ? " done" : "")); r.href = linkTo(c.id);
+      const lab = h("span","doc", c.topic || ""); if (c.ref) lab.append(" · ", h("span","nw", c.ref)); r.appendChild(lab);
+      r.appendChild(h("span","t", c.title));
+      if (day && fmap[c.id]){ const f = h("span","fl", S.states[fmap[c.id].state] + " · " + day.label); r.querySelector(".t").appendChild(f); }
+      const side = h("span","side");
+      if (fin && a) side.appendChild(h("span","chip", a.label + (a2 ? " · " + a2.label : "")));
+      else if (c.members && c.members.some(m => receipts[m])) side.appendChild(h("span","fig", c.members.filter(m => receipts[m]).length + " of " + c.members.length + " done"));
+      else if (c.figure) side.appendChild(h("span","fig", c.figure.big));
+      side.appendChild(h("i","chev")); r.appendChild(side); log.appendChild(r);
+    }
+    app.appendChild(log);
+    app.appendChild(h("p","roof-foot", shared() ? "Your answers show to the others on this page and to " + V().owner + ". Nothing goes out to anyone else from here." : "Your answers go straight to " + V().owner + ". Nothing goes out to anyone else from here."));
+  }
+
+  // Page-level taps: the one-page sheet (print it or show it on the phone), and "call me instead".
+  function tools(app){
+    const sh = V().sheet, cl = V().call; if (!sh && !cl) return;
+    const t = h("div","tools");
+    if (sh){ const b = h("button", null, sh.label || "Just the sheet"); b.type = "button";
+      b.addEventListener("click", () => { b.textContent = "Opening…"; paper(sh.card, sh.paper).then(u => { b.textContent = sh.label || "Just the sheet"; view(u, sh.label || "The sheet"); })
+        .catch(() => { b.textContent = "Couldn't open it. Tap again."; }); }); t.appendChild(b); }
+    if (cl){ const r = state(cl.card);
+      if (r) t.appendChild(h("p","called", r.pending ? "Call me: goes in a few seconds. Undo stops it." : "You asked for a call · " + when(r.at) + ". " + V().owner + " will call you."));
+      else { const b = h("button", null, cl.label || "Call me instead"); b.type = "button"; b.addEventListener("click", () => hold(cl.card, "call_me", cl.label || "Call me instead")); t.appendChild(b); } }
+    app.appendChild(t);
+  }
+  // The members of a grouped card, each with its own one-tap answer.
+  function members(c){
+    const g = h("section","grp");
+    c.members.forEach(id => {
+      const m = card(id), r = state(id);
+      const box = h("div","mem" + (r && !r.pending ? " done" : ""));
+      const title = (m && m.title) || (receipts[id] && receipts[id].title) || id;
+      box.appendChild(h("h2", null, title));
+      if (m) (m.facts || []).forEach(t => box.appendChild(h("p","sub", t)));
+      if (m && !(r && !r.pending)) box.appendChild(choices(m, r && r.choice, !!(r && r.sending)));
+      else if (r) box.appendChild(h("p","got", r.label + " · " + when(r.at)));
+      g.appendChild(box);
+    });
+    if (c.more){
+      const det = h("details","more"), sm = h("summary"); sm.append(h("span", null, c.more.title), h("i")); det.appendChild(sm);
+      const body = h("div","lb"); body.appendChild(h("p","sub", c.more.note));
+      const grid = h("div","chips");
+      c.more.ids.forEach(id => { const m = card(id), r = state(id); const title = (m && m.title) || (receipts[id] && receipts[id].title) || id;
+        const b = h("button","chipb" + (r ? " picked" + (r.pending ? " pending" : "") : "")); b.type = "button";
+        b.append(h("b", null, (r && !r.pending ? "✓ " : "") + title), h("small", null, m && m.facts ? m.facts[0] : ""));
+        if (r && !r.pending) b.disabled = true; else if (m) b.addEventListener("click", () => hold(id, "show", "Show him"));
+        grid.appendChild(b); });
+      body.appendChild(grid); det.appendChild(body); g.appendChild(det);
+    }
+    return g;
+  }
+  function pics(c){
+    const g = h("div","pics");
+    c.pics.forEach(p => { const f = h("figure"), ph = h("div","ph","Opening…"); f.append(ph, h("figcaption", null, p.title)); let url = null;
+      paper(c.id, p.id).then(u => { url = u; const im = h("img"); im.src = u; im.alt = p.title; ph.replaceWith(im); }).catch(() => { ph.textContent = "Couldn't open it."; });
+      f.addEventListener("click", () => { if (url) view(url, p.title); }); g.appendChild(f); });
+    return g;
+  }
+
+  // ---------- one matter ----------
+  function choices(c, picked, locked){
+    const box = h("div","choices");
+    c.choices.filter(ch => !ch.quiet).forEach((ch, i) => {
+      const p = pending && pending.cardId === c.id;
+      const b = h("button","choice" + (picked === ch.key ? " picked" + (p ? " pending" : "") : "")); b.type = "button";
+      b.setAttribute("aria-pressed", picked === ch.key ? "true" : "false"); if (locked) b.disabled = true;
+      b.append(h("span","key", LETTERS[i]), h("span", null, ch.label));
+      b.appendChild(ch.note ? h("small", null, ch.note) : h("span"));
+      b.addEventListener("click", () => hold(c.id, ch.key, ch.label)); box.appendChild(b);
+    });
+    return box;
+  }
+  function layer(title, n, fill){
+    const d = h("details"), s = h("summary"); s.append(h("span", null, title), h("span","n", n != null ? String(n) : ""), h("i"));
+    const b = h("div","lb"); d.addEventListener("toggle", () => { if (d.open && !b.childElementCount) fill(b); }, {once: false});
+    d.append(s, b); return d;
+  }
+  // ---------- his own words: typed or dictated, stored with the matter, staged for the owner ----------
+  function own(id, c){
+    const box = h("section","own"); box.appendChild(h("div","doc", (c && c.own_title) || "In your own words"));
+    const said = notes[id] || [];
+    if (said.length){ const w = h("div","said");
+      said.forEach(n => { const e = h("div","you"); const who = h("div","who"); who.append(h("b", null, "You wrote"), h("span","doc", when(n.at))); e.append(who, h("q", null, n.body)); w.appendChild(e); });
+      box.appendChild(w); }
+    box.appendChild(h("p","talk","Tap the box, then the microphone on your keyboard, and just talk."));
+    const t = h("textarea"); t.maxLength = 2000; t.rows = 4; t.value = draft(id);
+    t.setAttribute("autocapitalize", "sentences"); t.setAttribute("autocorrect", "on"); t.spellcheck = true; t.setAttribute("inputmode", "text");
+    t.placeholder = said.length ? "Anything else on this?" : ((c && c.own_placeholder) || "What you're thinking, or what you're not seeing.");
+    t.setAttribute("aria-label", "In your own words");
+    const row = h("div","row2"), hint = h("span", null, shared() ? "Shows to the others on this page and to " + V().owner + ". Nobody else." : "Goes to " + V().owner + " with this matter. Nothing goes to anyone else."), b = h("button", null, noting[id] ? "Sending…" : "Send");
+    b.type = "button"; b.disabled = !!noting[id] || !t.value.trim();
+    t.addEventListener("input", () => { keepDraft(id, t.value); b.disabled = !!noting[id] || !t.value.trim(); });
+    b.addEventListener("click", () => sendNote(id, t.value));
+    row.append(hint, b); box.append(t, row); return box;
+  }
+  function draft(id){ if (drafts[id] != null) return drafts[id]; try { return sessionStorage.getItem("draft:" + id) || ""; } catch (e) { return ""; } }
+  function keepDraft(id, v){ drafts[id] = v; try { v ? sessionStorage.setItem("draft:" + id, v) : sessionStorage.removeItem("draft:" + id); } catch (e) {} }
+  async function sendNote(id, text){
+    const body = (text || "").trim(); if (!body || noting[id]) return;
+    noting[id] = true; render();
+    try {
+      const r = await rpc("quiet_portal_note", {p_card_id: id, p_body: body}, true);
+      (notes[id] = notes[id] || []).push({body: r.body, at: r.received_at}); keepDraft(id, "");
+      if (shared()) { try { take(await rpc("quiet_portal_read", {})); } catch (e3) {} }
+      say("Sent to " + V().owner + " · " + when(r.received_at));
+    } catch (e) {
+      if (e.message === "Link unavailable") { delete noting[id]; forget(); return invite("This link isn't working any more. Ask for a new one."); }
+      say(e.message === "Too many notes" ? "That's a lot at once. Try again in a while." : "Didn't go through. Your words are still here; tap Send again.");
+    }
+    delete noting[id]; render();
+  }
+  function futures(c){
+    const S = c.scenario, box = h("section","fut");
+    box.appendChild(h("p","intro", S.intro));
+    const seg = h("div","seg"); const cur = future && S.days.find(d => d.key === future) ? future : S.days[0].key;
+    S.days.forEach(d => { const b = h("button", null, "Look at " + d.label); b.type = "button"; b.setAttribute("aria-pressed", d.key === cur ? "true" : "false");
+      b.addEventListener("click", () => { setFuture(d.key); render(); }); seg.appendChild(b); });
+    box.appendChild(seg);
+    const day = S.days.find(d => d.key === cur);
+    box.appendChild(h("p","notice", day.label + ": " + day.notice + "."));
+    ["close","moved","waiting"].forEach(st => {
+      const ms = S.matters.filter(m => m[cur] && m[cur].state === st); if (!ms.length) return;
+      box.appendChild(h("h3", null, S.states[st]));
+      ms.forEach(m => { const r = h(m.id ? "a" : "div", "fr " + st); if (m.id) r.href = linkTo(m.id);
+        r.append(h("b", null, m.topic), h("span", null, m[cur].line), h("i", null, "In the room: " + m.who)); box.appendChild(r); });
+    });
+    box.appendChild(h("h3", null, "What " + day.label + " buys")); const u1 = h("ul"); day.buys.forEach(x => u1.appendChild(h("li", null, x))); box.appendChild(u1);
+    box.appendChild(h("h3", null, "What it costs")); const u2 = h("ul"); day.costs.forEach(x => u2.appendChild(h("li", null, x))); box.appendChild(u2);
+    box.appendChild(h("h3", null, "Or both")); box.appendChild(h("ul")).appendChild(h("li", null, S.both));
+    box.appendChild(h("h3", null, "Who answers fast"));
+    const u3 = h("ul"); if (S.people_note) u3.appendChild(h("li", null, S.people_note)); (S.people || []).forEach(x => u3.appendChild(h("li", null, x)));
+    (S.nov19 || []).forEach(x => u3.appendChild(h("li", null, x))); box.appendChild(u3);
+    box.appendChild(h("h3", null, "The packet for either day")); const u4 = h("ul"); S.packet.forEach(x => u4.appendChild(h("li", null, x))); box.appendChild(u4);
+    box.appendChild(h("p","read", S.read));
+    return box;
+  }
+  // Answers and notes of the people who share this page (a "room"); shown only when the page has one.
+  function roomBox(app, id){
+    if (!shared()) return;
+    const mine = room.filter(r => r.card_id === id);
+    const rb = h("section","room"); rb.appendChild(h("div","doc","Where each of you stands"));
+    if (!mine.length) rb.appendChild(h("p", null, "No one has answered yet."));
+    mine.forEach(r => { const p = h("p"); p.append(h("b", null, (r.self ? "You" : r.who) + (r.kind === "note" ? " wrote: " : ": ")), r.body + " ", h("span", null, when(r.at))); rb.appendChild(p); });
+    app.appendChild(rb);
+  }
+  function matter(app, c, id){
+    const left = cards.filter(own_row).filter(x => (!x.after) && !isDone(x) && x.id !== id).length;
+    const back = h("a", null, left ? "‹ " + left + " more" : "‹ All"); back.href = linkTo("");
+    app.appendChild(strip(h("span","doc",config.site), back));
+    const a = state(id);
+    if (!c){
+      // Answered earlier: only the receipt is kept for this link.
+      const r = receipts[id]; const slip = h("article","slip");
+      const head = h("div","slip-head"); head.append(h("span","doc", (r && r.topic) || "")); slip.appendChild(head);
+      slip.appendChild(h("h1", null, (r && r.title) || "This matter is closed"));
+      if (r){ const st = h("div","stamp"); st.style.position = "relative"; st.style.margin = "18px 20px 22px"; st.style.display = "inline-block";
+        st.append(h("b", null, r.label), h("span", null, (V().initials ? V().initials + " · " : "") + when(r.at))); slip.appendChild(st); }
+      slip.appendChild(h("p","note","This answer is recorded. To change it, text " + V().owner + "."));
+      slip.lastChild.style.marginBottom = "20px"; app.appendChild(slip); roomBox(app, id); app.appendChild(own(id)); return;
+    }
+    const k = child(c), a2 = k && state(k.id), locked = !!(a && (!a.pending || a.sending));
+    const slip = h("article","slip"); let st = null;
+    if (a && isDone(c)){
+      st = h("div","stamp" + (fresh === c.id ? " fresh" : ""));
+      st.append(h("b", null, a.label + (a2 && a.choice !== "call_me" ? " · " + a2.label : "")), h("span", null, (V().initials ? V().initials + " · " : "") + when((a2 && !a2.pending ? a2 : a).at)));
+    }
+    const head = h("div","slip-head"); const lab = h("span","doc", c.topic || ""); if (c.ref) lab.append(" · ", h("span","nw", "Spec " + c.ref)); head.append(lab); slip.appendChild(head);
+    slip.appendChild(h("h1", null, c.title));
+    if (c.figure){
+      const f = h("div","figure" + (st ? " stamped" : ""));
+      if (st){ const l = h("div"); l.append(h("div","big", c.figure.big), h("div","small", c.figure.small)); f.append(l, st); }
+      else f.append(h("div","big", c.figure.big), h("div","small", c.figure.small));
+      slip.appendChild(f);
+    } else if (st) slip.appendChild(st);
+    const ul = h("ul","facts"); (c.facts || []).forEach(t => { const li = h("li"); li.appendChild(marked(t, c.mark)); ul.appendChild(li); }); slip.appendChild(ul);
+    if (c.stops){ const ol = h("ol","stops"); c.stops.forEach(x => { const li = h("li"); li.append(h("b", null, x.where), x.what || ""); ol.appendChild(li); }); slip.appendChild(ol); }
+    if (c.pics) slip.appendChild(pics(c));
+    if (c.scenario) slip.appendChild(futures(c));
+    if (c.options){ const o = h("section","opts");
+      c.options.forEach(x => { const b = h("div","opt2"); b.appendChild(h("b", null, x.name)); const dl = h("dl");
+        (x.rows || [["Cost", x.cost], ["Who does it", x.who], ["How long", x.time], ["Spectrum", x.spectrum], [x.cost || x.who ? "Risk" : "Why not", x.risk], ["Makes it final", x.final]])
+          .forEach(([k, v]) => { if (v) dl.append(h("dt", null, k), h("dd", null, v)); });
+        b.appendChild(dl); o.appendChild(b); });
+      slip.appendChild(o); }
+    slip.appendChild(h("p","ask", c.question || ""));
+    if (c.members) slip.appendChild(members(c));
+    else slip.appendChild(choices(c, a && a.choice, locked));
+    if (k && a && !a.pending && !QUIETKEYS.includes(a.choice)){
+      const t = h("div","then"); t.appendChild(h("p","ask", k.question || k.title)); t.appendChild(choices(k, a2 && a2.choice, !!(a2 && (!a2.pending || a2.sending)))); slip.appendChild(t);
+    }
+    if (c.members){}
+    else if (!locked){
+      const q = h("div","quiet"); const quiet = c.choices.find(ch => ch.quiet);
+      if (quiet){ const hb = h("button", null, quiet.label); hb.type = "button"; hb.addEventListener("click", () => hold(c.id, quiet.key, quiet.label)); q.append(hb, h("span", null, "|")); }
+      const cb = h("button", null, "Call me"); cb.type = "button"; cb.addEventListener("click", () => hold(c.id, "call_me", "Call me")); q.append(cb); slip.appendChild(q);
+    } else if (!a.sending) slip.appendChild(h("p","note","This answer is recorded. To change it, text " + V().owner + "."));
+    const L = c.layers || {}, steps = a && L.next && L.next[a.choice];
+    if (steps){
+      const m = h("div","motion" + (a.pending ? " pending" : "")); m.id = "motion";
+      m.appendChild(h("div","doc", a.sending ? "Sending…" : a.pending ? "What this will set in motion" : "What your answer set in motion"));
+      const ml = h("ul"); steps.forEach(s => ml.appendChild(h("li", null, s))); m.appendChild(ml);
+      m.appendChild(h("p", null, a.sending ? "Recording it with " + V().owner + "." : a.pending ? "Goes to " + V().owner + " when the bar runs out. Undo stops all of it." : "Staged for " + V().owner + ". Nothing goes out to anyone else from here."));
+      slip.appendChild(m);
+    }
+    app.appendChild(slip);
+    roomBox(app, id);
+    app.appendChild(own(id, c));
+    const layers = h("section","layers"); layers.appendChild(h("div","doc","Behind it, if you want it"));
+    const idx = h("div","index");
+    if (L.history) idx.appendChild(layer("How we got here", L.history.length, b => { const dl = h("dl","hist");
+      L.history.forEach(x => { const dt = h("dt", x.behind ? "behind" : null, x.when), dd = h("dd", x.behind ? "behind" : null);
+        if (x.who) dd.appendChild(h("b", null, x.who)); dd.appendChild(h("span", null, x.what));
+        if (x.paper){ const o = h("button", null, x.behind ? "Open the paper" : "Open the email"); o.type = "button";
+          o.addEventListener("click", () => { o.textContent = "Opening…"; paper(c.id, x.paper).then(u => { o.textContent = x.behind ? "Open the paper" : "Open the email"; view(u, x.title || x.what); })
+            .catch(() => { o.textContent = "Couldn't open it. Tap to try again."; }); });
+          dd.appendChild(h("br")); dd.appendChild(o); }
+        dl.append(dt, dd); });
+      b.appendChild(dl); }));
+    if (L.facts) idx.appendChild(layer("The facts", L.facts.length, b => { const u = h("ul","facts"); L.facts.forEach(t => u.appendChild(h("li", null, t))); b.appendChild(u); }));
+    if (L.said) idx.appendChild(layer("Who said what", L.said.length, b => { const w = h("div","said");
+      L.said.forEach(x => { const e = h("div", /^You/.test(x.who) ? "you" : ""); const who = h("div","who"); who.append(h("b", null, x.who), h("span","doc", x.when)); e.append(who, h("q", null, x.words)); w.appendChild(e); }); b.appendChild(w); }));
+    if (L.papers) idx.appendChild(layer("The papers", L.papers.length, b => {
+      const g = h("div","papers");
+      L.papers.forEach(p => { const el = h("div","paper"); el.setAttribute("role","button"); el.tabIndex = 0; let url = null;
+        const ph = h("div","ph","Opening…"); const cap = h("div","cap"); cap.append(h("b", null, p.title), h("span", null, p.note || ""));
+        el.append(ph, cap); g.appendChild(el);
+        const open = () => { if (url) view(url, p.title); else load(); };
+        el.addEventListener("click", open); el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+        const load = () => { ph.textContent = "Opening…"; paper(c.id, p.id).then(u => { url = u; const im = h("img"); im.src = u; im.alt = p.title; ph.replaceWith(im); })
+          .catch(() => { ph.textContent = "Couldn't open this paper. Tap to try again."; }); };
+        load(); });
+      b.append(g, h("div","swipe","Swipe for more · tap one to open it full size")); }));
+    if (L.next) idx.appendChild(layer("What each answer sets in motion", null, b => { const n = h("div","next");
+      const opts = [...c.choices.filter(ch => !ch.quiet).map((ch, i) => ({k: LETTERS[i], ...ch})), {k:"–", key:"call_me", label:"Call me"}, ...c.choices.filter(ch => ch.quiet).map(ch => ({k:"–", ...ch}))];
+      opts.forEach(o => { const s = L.next[o.key]; if (!s) return; const row = h("div","opt"), body = h("div"); body.appendChild(h("b", null, o.label));
+        const u = h("ul"); s.forEach(x => u.appendChild(h("li", null, x))); body.appendChild(u); row.append(h("span","k", o.k), body); n.appendChild(row); });
+      b.appendChild(n); }));
+    if (idx.childElementCount){ layers.appendChild(idx); app.appendChild(layers); }
+    app.appendChild(h("p","foot", shared() ? "Your answer shows to the others on this page and to " + V().owner + ". Nothing goes out to anyone else from here." : "Your answer goes straight to " + V().owner + ". Nothing goes out to anyone else from here."));
+  }
+  const papers = {};
+  function paper(cardId, paperId){
+    const key = cardId + "/" + paperId;
+    if (!papers[key]) papers[key] = rpc("quiet_portal_paper", {p_card_id: cardId, p_paper_id: paperId}).then(r => {
+      const bin = atob(r.data_base64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([u], {type: r.media_type})); }).catch(e => { delete papers[key]; throw e; });
+    return papers[key];
+  }
+  const viewer = document.getElementById("viewer");
+  function view(url, title){ const im = viewer.querySelector("img"); im.src = url; im.alt = title; viewer.hidden = false; viewer.scrollTop = 0; }
+  viewer.querySelector("button").addEventListener("click", () => { viewer.hidden = true; });
+
+  function render(){
+    const app = document.getElementById("app"), y = scrollY;
+    document.body.classList.toggle("big", !!V().big);
+    const ta = document.activeElement && document.activeElement.tagName === "TEXTAREA" ? document.activeElement.selectionStart : null;
+    const open = [...document.querySelectorAll("details")].map(d => d.open);
+    app.textContent = "";
+    const id = params().get("m");
+    if (id && (card(id) || receipts[id])) matter(app, card(id), id); else roof(app);
+    document.querySelectorAll("details").forEach((d, i) => { if (open[i]) { d.open = true; } });
+    if (ta != null){ const t = document.querySelector(".own textarea"); if (t){ t.focus({preventScroll: true}); t.setSelectionRange(ta, ta); } }
+    scrollTo(0, y);
+  }
+  function invite(msg){
+    const app = document.getElementById("app"); app.textContent = "";
+    const d = h("span","doc"); d.append(config.site); app.appendChild(strip(d));
+    const box = h("div","invite"); box.append(h("h1", null, "Your private page"), h("p", null, msg)); app.appendChild(box);
+  }
+
+  // ---------- a tap: six seconds with Undo, then it goes ----------
+  const undo = document.getElementById("undo"), umsg = undo.querySelector(".msg"), ubtn = undo.querySelector("button");
+  function hold(cardId, key, label){
+    if (receipts[cardId] || sending[cardId]) return;
+    if (pending){
+      if (pending.cardId === cardId && pending.key === key) return;   // a repeat tap changes nothing
+      clearTimeout(pending.timer);                                     // a new tap replaces the draft; it never sends it
+      const pc = card(pending.cardId), nc = card(cardId);
+      if (pending.cardId !== cardId && pc && nc && pc.group && pc.group === nc.group) { const p0 = pending; pending = null; send(p0); }  // a list: each tap stands
+      else { if (pending.cardId !== cardId) say("Your tap on the other matter was not sent."); pending = null; }
+    }
+    pending = {cardId, key, label, timer: setTimeout(commit, 6000)};
+    umsg.textContent = ""; umsg.append(h("b", null, label), "Goes to " + V().owner + " in a few seconds");
+    const tick = undo.querySelector(".tick"); tick.replaceWith(tick.cloneNode()); undo.classList.add("on");
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+    render(); const m = document.getElementById("motion"); if (m) m.scrollIntoView({block:"nearest", behavior: reduce ? "auto" : "smooth"});
+  }
+  ubtn.addEventListener("click", () => { if (!pending) return; clearTimeout(pending.timer); pending = null; undo.classList.remove("on"); render(); say("Undone. Nothing went."); });
+  function commit(){ if (!pending || document.visibilityState === "hidden") return; const p = pending; pending = null; clearTimeout(p.timer); undo.classList.remove("on"); send(p); }
+  // Leaving never confirms. Switching away pauses the draft; coming back gives a fresh six seconds. Closing drops it.
+  addEventListener("pagehide", () => { if (pending) { clearTimeout(pending.timer); pending = null; } });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") { if (pending) clearTimeout(pending.timer); return; }
+    if (pending) { pending.timer = setTimeout(commit, 6000); const tick = undo.querySelector(".tick"); tick.replaceWith(tick.cloneNode()); }
+    else refresh();
+  });
+  addEventListener("pageshow", e => { if (e.persisted) refresh(); });
+  async function refresh(){
+    if (!tokenHash || pending || Object.keys(sending).length) return;
+    if (document.activeElement && document.activeElement.tagName === "TEXTAREA") return;
+    try { take(await rpc("quiet_portal_read", {})); render(); }
+    catch (e) { if (e.message === "Link unavailable") { forget(); cards = []; receipts = Object.create(null); viewer.hidden = true; invite("This link isn't working any more. Ask for a new one."); } }
+  }
+  async function send(p){
+    sending[p.cardId] = p; render();
+    try {
+      const r = await rpc("quiet_portal_answer", {p_card_id: p.cardId, p_choice: p.key}, true);
+      delete sending[p.cardId];
+      receipts[p.cardId] = {choice: r.choice, label: r.choice_label, at: r.received_at, title: r.title, topic: r.topic};
+      if (shared()) { try { take(await rpc("quiet_portal_read", {})); } catch (e3) {} }  // the room box shows the new answer at once
+      const parent = card(p.cardId) && card(p.cardId).after ? card(card(p.cardId).after) : card(p.cardId);
+      fresh = parent && isDone(parent) ? parent.id : null;
+      if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+      render(); fresh = null;
+      const landed = document.querySelector(".stamp.fresh");
+      if (landed) (landed.closest(".figure") || landed).scrollIntoView({block:"start", behavior: reduce ? "auto" : "smooth"});
+      if (!document.getElementById("motion")) say(p.key === "call_me" ? "Got it. You'll get a call." : "Recorded · " + when(r.received_at));
+    } catch (e) {
+      if (e.message === "Link unavailable") { delete sending[p.cardId]; forget(); return invite("This link isn't working any more. Ask for a new one."); }
+      // The answer may have been recorded even though the reply was lost: ask the database before saying anything.
+      try { take(await rpc("quiet_portal_read", {})); } catch (e2) {}
+      delete sending[p.cardId]; render();
+      const got = receipts[p.cardId];
+      say(got ? "Recorded: " + got.label + " · " + when(got.at) : "Didn't go through. Tap again.");
+    }
+  }
+
+  addEventListener("hashchange", () => { const t = params().get("t"); if (t && t !== capability) location.reload(); else { render(); scrollTo(0, 0); } });
+  (async () => {
+    // Take the private value out of the address bar at once (history, share sheet, synced tabs), keeping it for this tab only.
+    const fresh = params().get("t");
+    if (fresh) {
+      capability = fresh;
+      try { sessionStorage.setItem("cap", fresh); } catch (e) {}
+      const m = params().get("m");
+      history.replaceState(null, "", location.pathname + location.search + (m ? "#m=" + encodeURIComponent(m) : ""));
+    } else { try { capability = sessionStorage.getItem("cap") || ""; } catch (e) { capability = ""; } }
+    if (!config.configured) return invite("This page isn't switched on yet.");
+    if (window.self !== window.top) return invite("Open this page on its own, from the link in your text.");
+    if (!/^[A-Za-z0-9_-]{43}$/.test(capability)) return invite("Open it from the link in your text.");
+    try { tokenHash = await sha256hex(capability); take(await rpc("quiet_portal_open", {})); render(); }
+    catch (e) { if (e.message === "Link unavailable") forget(); invite(e.message === "Link unavailable" ? "This link isn't working any more. Ask for a new one." : "Couldn't load right now. Pull down to try again."); }
+  })();
+})();
+</script>
+</body>
+</html>
